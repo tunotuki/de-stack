@@ -121,8 +121,8 @@ describe("approval-modes reference", () => {
   const behavior = table(reference, "| situation | `judgment-only`");
   const inventory = table(reference, "| skill or playbook |");
 
-  test("stop points S1 to S9 and answers J1 to J8 are all present, in order", () => {
-    expect(stops.map((r) => r[0])).toEqual(["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9"]);
+  test("stop points S1 to S10 and answers J1 to J8 are all present, in order", () => {
+    expect(stops.map((r) => r[0])).toEqual(["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10"]);
     expect(answers.map((r) => r[0])).toEqual(["J1", "J2", "J3", "J4", "J5", "J6", "J7", "J8"]);
   });
 
@@ -132,6 +132,46 @@ describe("approval-modes reference", () => {
       expect(stopText).toContain(token);
     }
     expect(stopPoints).toContain("it is production");
+  });
+
+  // dstack's "Always pause" list and its worker rules, item by item. The entry and the worker were
+  // rewritten for de-stack, and one item was lost on the way (#1). Only the "stop point" cell counts:
+  // a playbook's name in the last column is not a rule.
+  for (const [item, id, phrase] of [
+    ["a write to a production dataset", "S1", "any write to a production dataset"],
+    ["overwriting a partition", "S1", "overwriting a partition"],
+    ["DROP", "S2", "`DROP`"],
+    ["TRUNCATE", "S2", "`TRUNCATE`"],
+    ["DELETE", "S2", "`DELETE`"],
+    ["the real run of a backfill", "S3", "the real run of a backfill"],
+    ["IAM changes", "S4", "IAM changes"],
+    ["terraform apply", "S4", "`terraform apply`"],
+    ["a deploy", "S5", "a deploy"],
+    ["publishing a dashboard", "S5", "publishing a dashboard"],
+    ["a customer message", "S5", "a customer message"],
+    ["a force-push to a shared branch", "S5", "a force-push to a shared branch"],
+    ["a run over the scan budget", "S7", "over the scan budget"],
+    ["a scan with no budget", "S7", "any scan when no budget exists yet"],
+    ["a definition another team reads", "S10", "changing the definition of a metric or a business term that another team reads"],
+  ]) {
+    test(`dstack paused on it, so ${id} holds it: ${item}`, () => {
+      expect(stops.find((r) => r[0] === id)?.[1]).toContain(phrase);
+    });
+  }
+
+  test("nobody to ask is never a reason to change a definition another team reads", () => {
+    const row = behavior.find((r) => r[0] === "the user is not reachable");
+    expect(row[1]).toContain("Stop points wait");
+    expect(row[1]).toContain("a definition another team reads (S10) is never changed on an assumption");
+    expect(stopPoints).toContain("When you cannot tell whether another team reads it, another team reads it.");
+    expect(stopPoints).toContain("Do not take a definition as an assumption and go on, in an unattended run either.");
+  });
+
+  test("every file that sends a shared definition to the stop points names a rule that is there", () => {
+    const senders = ["rules/definition-conflicts.md", "skills/data-modeling-docs/SKILL.md", "skills/de-mode/playbooks/metric-change.md"];
+    for (const f of senders) expect(read(pluginRoot, f)).toMatch(/definition[^.]*another team[^.]*reads[^.]*waits for the user[^.]*stop-points/);
+    const asks = (name) => inventory.find((r) => r[0].includes(name))[2];
+    for (const name of ["`definition-grill`", "`data-modeling-docs`", "Guided path", "Metric change"]) expect(asks(name)).toContain("S10");
   });
 
   test("only development and scratch targets are built without asking", () => {
@@ -156,7 +196,7 @@ describe("approval-modes reference", () => {
 
   test("a session override and the unreachable-user rule leave stop points alone", () => {
     expect(reference).toContain("never lifts one");
-    expect(reference).toContain("It does not touch S1 to S9 or J1 to J8.");
+    expect(reference).toContain("It does not touch S1 to S10 or J1 to J8.");
     expect(reference).toContain("A missing answer is never a yes");
   });
 
@@ -219,6 +259,35 @@ describe("the entry, the worker, and the setup agree", () => {
     expect(read(pluginRoot, "rules/scan-budget.md")).toContain("A query whose estimate is over budget does not run without the user's word.");
   });
 
+  // A worker reads no other rule about when to stop, and is told to make every choice it can undo.
+  // An edited definition can be undone, so the worker text has to name it.
+  test("the worker is told what it may not decide alone, before it is told to decide the rest", () => {
+    const worker = read(skillsDir, "de-mode/worker.md");
+    const rest = worker.indexOf("Make any other choice that can be undone");
+    for (const phrase of ["rules/stop-points.md", "the definition of a metric or a business term that another team reads", "a message to anyone outside this run", "over the scan budget", "treat it as production and stop", "Never call a tool that shows a person a question"]) {
+      expect(worker).toContain(phrase);
+      expect(worker.indexOf(phrase)).toBeLessThan(rest);
+    }
+  });
+
+  // Metric change step 6 hands the edit to a worker after the user has answered.
+  test("a worker changes a shared definition only on the user's own answer, quoted in its kickoff", () => {
+    expect(read(skillsDir, "de-mode/worker.md")).toContain("only when your kickoff quotes the user's answer that settled it, and only as that answer says");
+    expect(read(skillsDir, "de-mode/playbooks/metric-change.md")).toContain("quote the user's answer from step 4 in the kickoff");
+  });
+
+  test("the injected text names a shared definition, so a session knows it before it opens a rule", () => {
+    expect(modeText["judgment-only"]).toContain("changing a definition another team reads");
+  });
+
+  test("the scan budget is written and looked up in one file", () => {
+    const home = /^\| `([a-z]+\.md)` \| the scan budget \|$/m.exec(read(pluginRoot, "rules/rule-files.md"))[1];
+    const rule = read(pluginRoot, "rules/scan-budget.md");
+    expect(rule).toContain(`a \`scan budget:\` line in the project's \`.claude/rules/de-stack/${home}\``);
+    expect(rule).toContain(`write the answer to that line of \`${home}\``);
+    expect(rule).not.toContain("CLAUDE.md");
+  });
+
   test("the sheet that setup writes resolves to the mode it names", () => {
     const sheet = /```markdown\n([\s\S]*?)```/.exec(read(skillsDir, "setup-de-stack/SKILL.md"))[1];
     expect(runHook(sheet)).toEqual({ status: 0, out: injected("judgment-only"), err: "" });
@@ -227,5 +296,10 @@ describe("the entry, the worker, and the setup agree", () => {
 
   test("the README documents the modes and the switches", () => {
     for (const word of ["judgment-only", "confirm-each", "DE_STACK_APPROVAL_MODE", "approval mode:"]) expect(read(repoRoot, "README.md")).toContain(word);
+  });
+
+  test("the README's stop list names a shared definition and a missing scan budget", () => {
+    const stop = read(repoRoot, "README.md").split("## どこで止まるか")[1].split("### ")[0];
+    for (const word of ["ほかのチームが使っている指標や用語の定義の変更", "上限が決まっていないときの読み取り"]) expect(stop).toContain(word);
   });
 });

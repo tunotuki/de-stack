@@ -10,7 +10,7 @@
       "name": "de-stack",
       "source": "./plugins/de-stack",
       "description": "Data engineering skills for Claude Code.",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ]
 }

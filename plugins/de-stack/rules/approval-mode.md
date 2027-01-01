@@ -27,12 +27,12 @@ de-stack's rules already let reads, dry runs, and builds in a development or scr
 
 ## Answers only a person can give
 
-These also ask in both modes. They are not stop points in the sense above, because nothing is written, but no mode skips them:
+These also ask in both modes. They are not stop points in the sense above, because nothing is written, but no mode skips them (J2 is both when another team reads the definition):
 
 | id | what the user decides | where it comes from |
 | --- | --- | --- |
 | J1 | the requester confirms the spec | requirements-grill, Guided path R1 |
-| J2 | a business term or metric definition is settled, and a change to one another team reads | definition-grill, Metric change, Guided path C3 |
+| J2 | a business term or metric definition is settled. Changing one that another team reads is also a stop point (S10) | definition-grill, Metric change, Guided path C3 |
 | J3 | the requester approves a gate (A1, A2, A3) or decides a change request. The agent never approves for the requester | requirements-agreement, Guided path R8, R9 |
 | J4 | each sample row is placed inside or outside a definition | data-modeling-docs |
 | J5 | a threshold, a budget, or a freshness number that no file or query states | incident-triage, cost-check |
@@ -51,8 +51,8 @@ These also ask in both modes. They are not stop points in the sense above, becau
 | edits in the working tree, generated documents and templates | proceed | ask before the first edit of each step |
 | commit, push to your own branch, open a PR | proceed | ask before each |
 | spawning subagents | proceed | ask once per step |
-| a stop point (S1 to S9) | ask | ask |
+| a stop point (S1 to S10) | ask | ask |
 | an answer only the user can give (J1 to J8) | ask | ask |
-| the user is not reachable | take the safe default, write the assumption, go on. Stop points wait, and so does every answer a safe default cannot stand in for (J3, J6, J7, J8: an approval, a confirmation, a scope change, and an approver's release are never assumed) | do the read-only and evidence work, then stop at the first confirmation and leave a resume note. A missing answer is never a yes |
+| the user is not reachable | take the safe default, write the assumption, go on. Stop points wait, and so does every answer a safe default cannot stand in for (J3, J6, J7, J8: an approval, a confirmation, a scope change, and an approver's release are never assumed), and a definition another team reads (S10) is never changed on an assumption | do the read-only and evidence work, then stop at the first confirmation and leave a resume note. A missing answer is never a yes |
 
-A session override ("don't stop", "keep going") ends the confirmations that exist only because of `confirm-each`. It does not touch S1 to S9 or J1 to J8.
+A session override ("don't stop", "keep going") ends the confirmations that exist only because of `confirm-each`. It does not touch S1 to S10 or J1 to J8.
