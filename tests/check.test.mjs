@@ -1,5 +1,5 @@
 // The structure check itself: it passes on the repository and fails on planted breaks.
-import { afterAll, describe, expect, test } from "bun:test";
+import { afterAll, describe, expect, setDefaultTimeout, test } from "bun:test";
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -7,14 +7,22 @@ import { fileURLToPath } from "node:url";
 
 import { check, checkDecisions } from "../tools/check.mjs";
 
+// Each check reads every file. On a slow bind mount that passes bun's 5 seconds.
+setDefaultTimeout(60_000);
+
 const root = fileURLToPath(new URL("..", import.meta.url));
 const made = [];
 afterAll(() => made.forEach((d) => rmSync(d, { recursive: true, force: true })));
 
+// One copy off the mount. Each case copies that one, so no case sees another's break.
+const pristine = mkdtempSync(join(tmpdir(), "de-stack-check-"));
+made.push(pristine);
+for (const p of ["plugins", "docs", ".claude-plugin", "README.md", "NOTICE.md", "CONTRIBUTING.md", "AGENTS.md", "LICENSE", "LICENSE-mattpocock-skills", "tools", "tests/dbt"]) cpSync(join(root, p), join(pristine, p), { recursive: true });
+
 function copy() {
   const dir = mkdtempSync(join(tmpdir(), "de-stack-check-"));
   made.push(dir);
-  for (const p of ["plugins", "docs", ".claude-plugin", "README.md", "NOTICE.md", "CONTRIBUTING.md", "AGENTS.md", "LICENSE", "LICENSE-mattpocock-skills", "tools", "tests/dbt"]) cpSync(join(root, p), join(dir, p), { recursive: true });
+  cpSync(pristine, dir, { recursive: true });
   return dir;
 }
 const edit = (dir, path, f) => writeFileSync(join(dir, path), f(readFileSync(join(dir, path), "utf8")));

@@ -1,7 +1,7 @@
 <de-stack-approval-mode>
 Approval mode: judgment-only.
 
-Ask the user only where a human judgment decides the behavior of the data or the scope of the work: the stop points in de-stack's `rules/stop-points.md` (production writes, `DROP`, `TRUNCATE`, `DELETE`, the real run of a backfill, IAM changes, `terraform apply`, deploys, publishing, merging), a run whose dry-run estimate is over the scan budget, a metric or term definition about to be settled, a scope change, and any answer only the user can give.
+Ask the user only where a human judgment decides the behavior of the data or the scope of the work: the stop points in de-stack's `rules/stop-points.md` (production writes, `DROP`, `TRUNCATE`, `DELETE`, the real run of a backfill, IAM changes, `terraform apply`, deploys, publishing, merging, changing a definition another team reads), a run whose dry-run estimate is over the scan budget, a metric or term definition about to be settled, a scope change, and any answer only the user can give.
 
 Everything else proceeds without asking: reads, dry runs, builds and tests in a development or scratch target, edits in the working tree, generated documents. Say in one plain sentence what you are about to do, then do it.
 
