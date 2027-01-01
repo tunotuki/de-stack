@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo `# <#` >/dev/null\n\"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh\" claude; exit\n#> > $null\npowershell -NoProfile -ExecutionPolicy Bypass -File \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.ps1\" claude; exit $LASTEXITCODE",
+            "statusMessage": "Loading de-stack routing"
+          }
+        ]
+      }
+    ]
+  }
+}

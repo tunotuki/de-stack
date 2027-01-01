@@ -1,0 +1,16 @@
+{
+  "name": "de-stack",
+  "owner": {
+    "name": "tunotuki",
+    "url": "https://github.com/tunotuki"
+  },
+  "description": "Data engineering skills for Claude Code.",
+  "plugins": [
+    {
+      "name": "de-stack",
+      "source": "./plugins/de-stack",
+      "description": "Data engineering skills for Claude Code.",
+      "version": "0.1.0"
+    }
+  ]
+}

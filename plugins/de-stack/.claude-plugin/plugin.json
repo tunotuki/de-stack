@@ -1,0 +1,20 @@
+{
+  "name": "de-stack",
+  "displayName": "de-stack",
+  "version": "0.1.0",
+  "description": "Data engineering skills for Claude Code: say what you want in plain words, and it runs the right steps and stops before production.",
+  "author": {
+    "name": "tunotuki",
+    "url": "https://github.com/tunotuki"
+  },
+  "homepage": "https://github.com/tunotuki/de-stack",
+  "repository": "https://github.com/tunotuki/de-stack",
+  "license": "MIT",
+  "keywords": [
+    "data-engineering",
+    "dbt",
+    "bigquery",
+    "claude-code",
+    "skills"
+  ]
+}

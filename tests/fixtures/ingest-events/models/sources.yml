@@ -1,0 +1,19 @@
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      # A full-row feed: every change to an order lands as the whole row, at
+      # least once. _loaded_at is when the loader wrote the row.
+      - name: orders
+      # Events with an event date, some of which arrive days late.
+      - name: events
+        config:
+          event_time: event_date
+      # A change feed from the application database: one row per insert,
+      # update, or delete, with the database's commit sequence.
+      - name: order_changes
+      # The same orders as they land from a file or a queue: every column is
+      # text, so a bad value reaches the warehouse instead of failing the load.
+      - name: orders_landed
+      # A person's decision to give up on a quarantined record, written like any input.
+      - name: dead_letter_discards

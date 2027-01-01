@@ -1,0 +1,96 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the test image
+        run: docker build -t de-stack-test .
+      - name: Check structure, links, rule index, and decision records
+        run: docker run --rm -v "$GITHUB_WORKSPACE:/w:ro" -w /w de-stack-test bun tools/check.mjs
+      - name: Tests
+        run: docker run --rm -v "$GITHUB_WORKSPACE:/w:ro" -w /w de-stack-test bun test tests/
+
+  dbt-scenarios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        script: [scenarios, duckdb_claims, ingest_scenarios, ops_scenarios, protect_scenarios, deliver_scenarios, model_scenarios]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the dbt image
+        run: docker build -t de-stack-dbt tests/dbt
+      - name: Run the scenario
+        env:
+          SCRIPT: ${{ matrix.script }}
+        run: docker run --rm -v "$GITHUB_WORKSPACE:/w:ro" -w /w de-stack-dbt python "tests/dbt/$SCRIPT.py"
+
+  terraform-template:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Downloads the provider and validates the template. No credentials, nothing applied.
+      - name: Validate data-delivery's iac.tf
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE/plugins/de-stack/skills/data-delivery/references:/src:ro" \
+            --entrypoint sh \
+            hashicorp/terraform:1.17.3@sha256:6d6999dfef9c3b8c2e2b34bd13cd8c5f856b17565933d505c62add4893891a0f \
+            -c 'mkdir /t && cp /src/iac.tf /t/ && cd /t && terraform init -backend=false -input=false && terraform validate && terraform fmt -check iac.tf'
+
+  windows-hooks:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: "1.4.4"
+      # The runner's first Windows PowerShell launch is slow. Paid here, not in a test's timeout.
+      - name: Warm up Windows PowerShell
+        shell: powershell
+        run: "'{}' | ConvertFrom-Json | Out-Null"
+      - name: Test Windows session hooks
+        run: bun test --timeout 30000 tests/session-hook-windows.test.mjs
+        env:
+          DE_STACK_REQUIRE_WINDOWS_HOOK: "1"
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Scan the whole history with gitleaks 8.30.1
+        run: |
+          curl --fail --no-progress-meter --show-error --location --output "$RUNNER_TEMP/g.tgz" \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/g.tgz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/g.tgz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact --no-banner --verbose

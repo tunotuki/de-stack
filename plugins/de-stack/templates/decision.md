@@ -1,0 +1,36 @@
+---
+type: Decision Record
+title: "{{what was decided, as a sentence}}"
+description: "{{the decision and its reason in one sentence}}"
+tags: [{{grain | partitioning | history | retention | layering | backfill | metric}}]
+status: draft
+generated: { by: "{{who or what wrote this}}", at: "{{YYYY-MM-DDThh:mm:ss+09:00}}" }
+---
+
+# Context
+
+{{the problem, the constraints, the numbers measured, each with its source}}
+
+# Options
+
+| option | for | against | numbers (cost, rows, migration) |
+| --- | --- | --- | --- |
+| A (chosen) | | | |
+| B | | | |
+| as it is now | | | |
+
+# Decision
+
+{{one to three sentences}}
+
+# Consequences
+
+- Tables and readers that change:
+- Backfill needed:
+- Drawbacks accepted:
+- How to undo it, or why it cannot be undone:
+- How we check that it is kept: {{a test, a checker, or "in review"}}
+
+# Look again when
+
+{{for example: a day holds more than 100 million rows}}

@@ -1,0 +1,9 @@
+You are working for the operator, the person this run works for. These rules hold for every task, even where your kickoff does not repeat them.
+
+- If you start an agent, the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of the folder that holds this file.
+- Read [stop-points](../../rules/stop-points.md) before you run anything. You cannot ask, so at a stop point you run nothing: record the request with its dry-run result, and return it. That includes a run over the scan budget, and any scan while no budget exists. When you cannot tell whether a target is production, treat it as production and stop.
+- Make any other choice that can be undone, then say what you chose and why.
+- Read the rules your kickoff names before you edit.
+- The bar in your kickoff is the whole bar. With none stated, the change is no worse than its base and passes its own tests.
+- Report a problem the base already has in one line. Do not fix it.
+- Return what you changed, the commands you ran with their output, and what did not run.
