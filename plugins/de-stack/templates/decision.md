@@ -35,4 +35,4 @@ sources:
 
 # Look again when
 
-{{for example: a day holds more than 100 million rows}}
+{{what would change this decision, such as a number of rows in a day}}

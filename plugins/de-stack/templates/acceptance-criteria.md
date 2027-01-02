@@ -30,7 +30,7 @@
 
 ## As a dbt test
 
-The checks above always return a row and put the verdict in `ok`. dbt fails a test that returns rows, so wrap a filled check:
+dbt fails a test that returns rows. Every check of **quality-watch**, and `same-result.sql`, returns one row with the verdict in `ok`. Wrap the filled check:
 
 ```sql
 select * from (
@@ -38,5 +38,21 @@ select * from (
 ) as checked
 where ok <> 1
 ```
+
+`compare-definitions.sql` has no `ok`. It returns a row for each kind of difference, and no row when both sides are empty. This form fails on any difference, and when both sides are empty:
+
+```sql
+select * from (
+select
+  coalesce(sum(row_count), 0) as compared_keys,
+  coalesce(sum(case when difference <> 'same' then row_count else 0 end), 0) as different_keys
+from (
+{{filled compare-definitions.sql}}
+) as classes
+) as checked
+where different_keys > 0 or compared_keys = 0
+```
+
+It misses a key that repeats on one side, so add `check-keys.sql` of **definition-grill** as a second test. That one returns rows only when it fails and needs no wrapping.
 
 A test written by hand passes on an empty table unless it looks for one, because it then returns no rows.

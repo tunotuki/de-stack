@@ -7,6 +7,8 @@ paths:
 
 How to do it: `de-stack:pipeline-ops`. This file holds only what this project decided. Delete every line you have no value for.
 
+<!-- No such folder in the repository: delete the whole `paths` block, both `---` lines included. The file then loads in every session. -->
+
 - Scheduler: {{name}}
 - Order of the jobs: {{job, then job}}
 

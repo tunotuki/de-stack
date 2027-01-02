@@ -1,6 +1,7 @@
 ---
 paths:
   - "models/staging/**"
+  - "models/marts/**"
   - "{{folder of the loaders}}/**"
 ---
 
