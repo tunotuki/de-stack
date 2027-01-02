@@ -33,7 +33,8 @@ Grain, partition key, retention, layering, history type, contract strictness, ba
 | dropped, nothing in its place | `deprecated` | the same, with the reason added at the end |
 
 - OKF has no `superseded` status. A missing `status` reads as `stable`, so always write `draft` on a proposal.
-- Write `verified` with `human:<id>` only when that person agreed.
+- Write `verified` with `human:<id>` only when that person agreed. A review by an agent is `process:<name>`.
+- A `draft` may be tried in development. The first production write stops anyway ([stop-points](stop-points.md), S1): show the record with that question.
 - A record is reviewed before the build that depends on it: premises with a source, real alternatives, grain and history, consequences for readers, backfill, cost, and personal data, a way back, no conflict with a record in force, and a way to check that it is kept.
 
 ## When a decision changes

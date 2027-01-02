@@ -281,7 +281,7 @@ describe("the entry, the worker, and the setup agree", () => {
   });
 
   test("the scan budget is written and looked up in one file", () => {
-    const home = /^\| `([a-z]+\.md)` \| the scan budget \|$/m.exec(read(pluginRoot, "rules/rule-files.md"))[1];
+    const home = /^\| \[`([a-z]+\.md)`\]\([^)]+\) \| the scan budget \|$/m.exec(read(pluginRoot, "rules/rule-files.md"))[1];
     const rule = read(pluginRoot, "rules/scan-budget.md");
     expect(rule).toContain(`a \`scan budget:\` line in the project's \`.claude/rules/de-stack/${home}\``);
     expect(rule).toContain(`write the answer to that line of \`${home}\``);

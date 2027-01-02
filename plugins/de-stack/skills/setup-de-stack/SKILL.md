@@ -21,5 +21,5 @@ session hook: on
 approval mode: judgment-only
 ```
 
-5. **In a project, offer its rule files**, per [rule-files](../../rules/rule-files.md). Read the repository first, and create only the files for which you found a value, from [project-rule.md](../../templates/project-rule.md). Show the values you inferred and where you found them.
+5. **In a project, offer its rule files**, per [rule-files](../../rules/rule-files.md). Read the repository first, and create only the files for which you found a value, from the blank templates in `templates/project-rules/` that the rule links. Delete the lines without a value. Show the values you inferred and where you found them.
 6. **Report** the file, the mode in force, and what overrides it: `DE_STACK_APPROVAL_MODE` and `DE_STACK_SESSION_HOOK` in the environment come before the sheet, and the user's own words in a session come before both for the mode. A new session picks up the change.

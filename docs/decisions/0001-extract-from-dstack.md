@@ -3,7 +3,8 @@ type: Decision Record
 title: "データの仕事で使う部分だけを別リポジトリに取り出す"
 description: "フォーク由来の混在をなくし、案件の型として使えるようにする"
 tags: [scope]
-status: stable
+status: deprecated
+superseded_by: 0004-one-repository-for-data-work.md
 generated: { by: "coder (Hermes)", at: "2027-01-02T00:00:00+09:00" }
 ---
 

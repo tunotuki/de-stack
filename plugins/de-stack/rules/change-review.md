@@ -10,7 +10,9 @@ How to do it: [de-mode](../skills/de-mode/SKILL.md).
 
 Review once before every pull request, in a session or agent that did not write the change, and after every check passes. A mistake a machine finds does not belong in a review.
 
-**Give the reviewer** the diff, the acceptance criteria, what is out of scope, the rules, the decision records in force, and read access to a development build. **Leave out** how the change came about and the author's own judgment of it. The diff alone does not say which number is right, so the criteria go along. Why it was written this way does not.
+**Give the reviewer** the diff, the product page, the acceptance criteria, what is out of scope, the rules, the decision records in force, and read access to a development build. **Leave out** how the change came about and the author's own judgment of it. The diff alone does not say which number is right, so the criteria go along. Why it was written this way does not.
+
+Report in the form of [review-report.md](../templates/review-report.md).
 
 ## Viewpoints
 
@@ -23,7 +25,7 @@ Review once before every pull request, in a session or agent that did not write 
 | 5 | cost | more bytes read, a partition filter that does not prune | dry run before and after |
 | 6 | history | past numbers that move, a backfill with no window, limit, resume, or undo | row difference per period |
 | 7 | readers | a reader that breaks, inside or outside dbt | **schema-diff**, **lineage-impact** |
-| 8 | design boundaries | a layer skipped, a metric defined twice, a rule or a decision record broken | `check_conventions.py`, the diff |
+| 8 | design boundaries | a layer skipped, another domain's inner table read, a metric defined twice, a rule or a decision record broken | `check_conventions.py`, the diff |
 
 The `sql-reviewer` agent covers 2, 3, and 5. Another fresh agent covers the rest.
 

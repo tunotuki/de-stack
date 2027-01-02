@@ -5,6 +5,8 @@ description: "{{the decision and its reason in one sentence}}"
 tags: [{{grain | partitioning | history | retention | layering | backfill | metric}}]
 status: draft
 generated: { by: "{{who or what wrote this}}", at: "{{YYYY-MM-DDThh:mm:ss+09:00}}" }
+sources:
+  - resource: "{{URL or path of a measurement, an official page, or the requirements document}}"
 ---
 
 # Context

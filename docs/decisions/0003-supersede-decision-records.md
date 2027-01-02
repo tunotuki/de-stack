@@ -3,8 +3,9 @@ type: Decision Record
 title: "決定記録は消さず、置き換え先を書いて残す"
 description: "OKF v0.3 の deprecated と superseded_by で、覆った決定をたどれるようにする"
 tags: [documentation]
-status: draft
+status: stable
 generated: { by: "coder (Hermes)", at: "2027-01-02T00:00:00+09:00" }
+verified: { by: "human:tunotuki", at: "2027-01-02T08:32:31+09:00" }
 ---
 
 # 背景

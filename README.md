@@ -105,7 +105,7 @@ Claude Code で次の 2 行を実行し、新しいセッションを始めま�
 | [`skills/`](plugins/de-stack/skills) | 入口と手順。「こう進めればうまくいく」 |
 | [`rules/`](plugins/de-stack/rules/INDEX.md) | 守ること。1 ファイル 1 トピック |
 | [`skills/de-mode/playbooks/`](plugins/de-stack/skills/de-mode/playbooks) | 仕事の種類ごとの進め方 |
-| [`templates/`](plugins/de-stack/templates) | プラン、受け入れ基準、決定記録などの空の雛形 |
+| [`templates/`](plugins/de-stack/templates) | プラン、受け入れ基準、レビュー報告、決定記録と、プロジェクト用ルール 7 枚の空の雛形 |
 | [`docs/decisions/`](docs/decisions/index.md) | de-stack 自身の設計判断 |
 
 **どのスキルがどのルールに従うかは、[ルールの索引](plugins/de-stack/rules/INDEX.md)にあります。** プロジェクトごとの決めごとは、`.claude/rules/de-stack/` に置きます。書き方は [rule-files](plugins/de-stack/rules/rule-files.md) にあります。スキルとルールの本文は英語です。
@@ -119,4 +119,4 @@ Claude Code で次の 2 行を実行し、新しいセッションを始めま�
 
 ## 由来とライセンス
 
-[dstack](https://github.com/tunotuki/dstack) から、データの仕事で使う部分だけを取り出したものです。MIT ライセンスです。元の著作権表示は [LICENSE](LICENSE) と [NOTICE](NOTICE.md) に、残したものと外したものは [docs/extraction.md](docs/extraction.md) に、取り込んだ考え方の一覧は [docs/ideas.md](docs/ideas.md) にあります。
+[dstack](https://github.com/tunotuki/dstack) から、データの仕事で使う部分だけを取り出したものです。dstack は休止し、今後の修正は de-stack だけに入ります。移り方は[こちら](docs/extraction.md#moving-from-dstack)です。MIT ライセンスです。元の著作権表示は [LICENSE](LICENSE) と [NOTICE](NOTICE.md) に、残したものと外したものは [docs/extraction.md](docs/extraction.md) に、取り込んだ考え方の一覧は [docs/ideas.md](docs/ideas.md) にあります。

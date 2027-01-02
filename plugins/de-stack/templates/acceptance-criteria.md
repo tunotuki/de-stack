@@ -9,7 +9,8 @@
 | kind | check |
 | --- | --- |
 | grain | `grain.sql` of **quality-watch** |
-| row count, total | `reconcile.sql` of **quality-watch** |
+| row count | `reconcile.sql` of **quality-watch**, with `1 as amount` on both sides |
+| total | `reconcile.sql` of **quality-watch** |
 | equal per key | `compare-definitions.sql` of **definition-grill** |
 | share of nulls | `null-rate.sql` of **quality-watch** |
 | range of values | `accepted-range.sql` of **quality-watch** |
@@ -26,3 +27,16 @@
 - Compare with a layer near the source, not with the neighbour.
 - A total is not enough for an amount that matters. +100 and -100 cancel in it, so add "equal per key".
 - Break the data once on purpose and see the check fail, an empty table included.
+
+## As a dbt test
+
+The checks above always return a row and put the verdict in `ok`. dbt fails a test that returns rows, so wrap a filled check:
+
+```sql
+select * from (
+{{filled check}}
+) as checked
+where ok <> 1
+```
+
+A test written by hand passes on an empty table unless it looks for one, because it then returns no rows.

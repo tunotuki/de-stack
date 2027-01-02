@@ -51,6 +51,12 @@ const pinned = [
   ["night work stops", "de-mode/playbooks/change-flow.md", "An unattended run never crosses a stop point and never merges"],
   ["superseded records stay", "data-modeling-docs/SKILL.md", "Do not rewrite the old body, and do not delete the file."],
   ["agreement in Git", "requirements-agreement/SKILL.md", "Whatever the medium, the result is recorded in Git."],
+  ["a domain's inner tables stay inside", "modeling-conventions/SKILL.md", "Another domain reads only the marts a domain publishes, never its staging or intermediate models."],
+  ["a model only selects", "modeling-conventions/SKILL.md", "A model is one `select`."],
+  ["one writer per partition", "ingest-patterns/SKILL.md", "Two jobs never write the same partition at the same time"],
+  ["no real personal value in evidence", "data-protection/SKILL.md", "Never paste a real personal value"],
+  ["no rename for style", "de-mode/playbooks/schema-change.md", "Do not rename a column only to fit a naming rule."],
+  ["a draft does not reach production unseen", "data-modeling-docs/SKILL.md", "show the record with that question"],
   ["a prompt is not access control", "data-consumption/SKILL.md", "A prompt is not access control."],
 ];
 
