@@ -11,4 +11,6 @@ Change a shared schema in three steps. Expand by adding the new column or table 
 
 Do not leave both indefinitely. Find the readers first with the **lineage-impact** skill, including the ones a text search misses (BI extracts, scheduled queries, views, other repos).
 
+Do not rename a column only to fit a naming rule. The rule is for new columns.
+
 The test: can you list every reader of the old column, and the date each one moved?

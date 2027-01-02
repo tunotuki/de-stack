@@ -1,6 +1,21 @@
 # dstack から残したもの、外したもの
 
-抽出元は [tunotuki/dstack](https://github.com/tunotuki/dstack) の `f43dacc`（0.14.0、96 スキル）です。dstack は変更していません。
+抽出元は [tunotuki/dstack](https://github.com/tunotuki/dstack) の `f43dacc`（0.14.0、96 スキル）です。取り出したときに、dstack は変えていません。その後、dstack は休止しました（[0004](decisions/0004-one-repository-for-data-work.md)）。
+
+## Moving from dstack
+
+dstack を使っていた人が移る手順です。両方を入れたままにすると、始めの案内が 2 つ読み込まれます。
+
+1. `/plugin uninstall dstack` で dstack を外し、[README の入れ方](../README.md#入れ方)で de-stack を入れる。
+2. 設定を書き直す。de-stack は dstack の設定を読まない。
+
+| dstack | de-stack |
+| --- | --- |
+| `dstack-models.md` の `approval mode:` と `session hook:` | `.claude/de-stack.md` の同じ行 |
+| `DSTACK_APPROVAL_MODE`、`DSTACK_SESSION_HOOK` | `DE_STACK_APPROVAL_MODE`、`DE_STACK_SESSION_HOOK` |
+| `CLAUDE.md` の `scan budget:` | `.claude/rules/de-stack/cost.md` の同じ行 |
+| `/dstack:<スキル>` | `/de-stack:<スキル>`。原則のスキルは[ルール](../plugins/de-stack/rules/INDEX.md)になった |
+| 役割ごとのモデルの割り当て、コード用のスキル | 無い |
 
 ## 残したもの
 
@@ -45,7 +60,8 @@ de-stack で新しく書いたもの:
 
 - ルール: `agreement-record`、`ai-data-access`、`change-plan`、`change-review`、`dbt-version`、`evidence-labels`、`human-review-depth`、`plan-review`、`rule-files`、`scheduled-refactoring`、`semantic-model-authority`、`source-of-truth`。`decision-records` は、抽出元の条件に新しい運用を足した。
 - プレイブック: Change flow
-- `templates/` の 5 枚
+- `templates/` の雛形。全体で使う 6 枚（プラン、受け入れ基準、プロダクトの 1 枚、決定記録、レビュー報告、その他のルール）と、プロジェクト用ルールの 7 枚
+- 移したルールに足した文: `model-layers`（領域の境界、モデルは `select` だけ）、`rerun-safely`（同じパーティションに同時に書かない）、`expand-then-contract`（命名のためだけに列名を変えない）、`data-classification`（実在の個人情報を貼らない）
 - `tools/check.mjs` と、その試験
 
 ## ルールを分けた方法

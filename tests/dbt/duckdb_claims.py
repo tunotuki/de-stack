@@ -740,6 +740,50 @@ def _():
     return "`dbt debug` with DBT_SHOP_DB unset created shop.duckdb in the project"
 
 
+# ---------------------------------------------------------------- templates/acceptance-criteria.md
+
+@claim("template.acceptance_as_dbt_test", "templates")
+def _():
+    verdict, comparison = re.findall(r"```sql\n(.*?)```", (SKILLS.parent / "templates/acceptance-criteria.md").read_text(), re.S)
+    compare = template("definition-grill/references/compare-definitions.sql")
+    keys = template("definition-grill/references/check-keys.sql")
+    grain = template("quality-watch/references/checks/grain.sql")
+    lowered = "select order_id as metric_key, order_date as period, 1 as amount from {{ ref('fct_orders') }}"
+    changed = lowered.replace("1 as amount", "2 as amount")
+    nothing = lowered + " where false"
+    repeated = f"{lowered} union all {lowered}"
+
+    def put(sql, **values):
+        for key, value in values.items():
+            assert "{{" + key + "}}" in sql, key
+            sql = sql.replace("{{" + key + "}}", value)
+        return sql
+
+    def compared(a, b):
+        return comparison.replace("{{filled compare-definitions.sql}}", put(compare, definition_a=a, definition_b=b))
+
+    tests = {
+        "equal_pass": compared(lowered, lowered),
+        "equal_fail_amount": compared(lowered, changed),
+        "equal_fail_empty": compared(nothing, nothing),
+        "keys_pass": put(keys, definition_a=lowered, definition_b=lowered),
+        "keys_fail_repeat": put(keys, definition_a=repeated, definition_b=lowered),
+        "grain_pass": verdict.replace("{{filled check}}", put(grain, table="{{ ref('fct_orders') }}", key="order_id")),
+        "grain_fail_empty": verdict.replace("{{filled check}}", put(grain, table="(select * from {{ ref('fct_orders') }} where false)", key="order_id")),
+    }
+    project = Project()
+    code, output = project.dbt("build")
+    expect(code == 0, output[-800:])
+    project.path("tests").mkdir(exist_ok=True)
+    for name, sql in tests.items():
+        project.path(f"tests/{name}.sql").write_text(sql)
+    project.dbt("test", "--select", "test_type:singular")
+    found = {r["unique_id"].split(".")[2]: r["status"] for r in json.loads(project.path("target/run_results.json").read_text())["results"]}
+    found = {name: found.get(name) for name in tests}
+    expect(found == {name: "pass" if name.endswith("_pass") else "fail" for name in tests}, found)
+    return f"dbt test on the filled forms: {found}"
+
+
 # ---------------------------------------------------------------- not applicable to DuckDB
 
 for claim_id, skill, reason in [

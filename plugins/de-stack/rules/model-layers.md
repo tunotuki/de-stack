@@ -25,3 +25,5 @@ The rules a reviewer can check:
 - Readers read marts only. Grant access on the marts' datasets, not on staging (**data-protection**).
 - A mart reads other marts when it changes the grain (customers summarizing orders). Two marts that build the same concept for two teams are one mart with two names; see section 4 of **modeling-conventions**.
 - Set the materialization per folder in `dbt_project.yml` (`staging: +materialized: view`, `marts: +materialized: table`), so a new model gets its layer's default. *Measured*: `stg_shop__orders` and `int_orders__segment_at_order` built as `VIEW`, and `fct_orders` and `dim_customers` as `BASE TABLE`.
+- Another domain reads only the marts a domain publishes, never its staging or intermediate models. Inner models change without notice.
+- A model is one `select`. Writes, grants, and calls to other systems live in its configuration or in the loader, where a reviewer looks for them.

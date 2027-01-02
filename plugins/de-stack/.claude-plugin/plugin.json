@@ -1,7 +1,7 @@
 {
   "name": "de-stack",
   "displayName": "de-stack",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Data engineering skills for Claude Code: say what you want in plain words, and it runs the right steps and stops before production.",
   "author": {
     "name": "tunotuki",

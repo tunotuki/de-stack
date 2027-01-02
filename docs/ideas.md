@@ -22,7 +22,7 @@
 | 「答えてはいけない質問」と目印の値で試験する | 同上 | [ai-data-access](../plugins/de-stack/rules/ai-data-access.md) | 正しく答える試験だけでは、漏れに気づかない |
 | 集めた原本は変えない。要約を根拠にしない。1 つの調査に 1 つのノート | 個人の知識ベースの運用（非公開） | [evidence-labels](../plugins/de-stack/rules/evidence-labels.md) | 要約の要約で、誤りが増える |
 | 事実、推測、未検証を分けて書く | 同上 | [evidence-labels](../plugins/de-stack/rules/evidence-labels.md) | 読んだ人が、確かさを判断できる |
-| 1 ファイル 1 トピックのルール、プラン、P0〜P2 のレビュー、置き換えて残す決定記録 | データ版のルールと雛形の提案（非公開） | [rule-files](../plugins/de-stack/rules/rule-files.md)、[change-plan](../plugins/de-stack/rules/change-plan.md)、[change-review](../plugins/de-stack/rules/change-review.md)、[decision-records](../plugins/de-stack/rules/decision-records.md) | 決めたことと、合否の基準が残る |
+| 1 ファイル 1 トピックのルール、プラン、P0〜P2 のレビュー、置き換えて残す決定記録 | データ版のルールと雛形の提案（非公開） | [rule-files](../plugins/de-stack/rules/rule-files.md)、[change-plan](../plugins/de-stack/rules/change-plan.md)、[change-review](../plugins/de-stack/rules/change-review.md)、[decision-records](../plugins/de-stack/rules/decision-records.md)、[雛形](../plugins/de-stack/templates) | 決めたことと、合否の基準が残る |
 | 開発の 8 段階 | 書籍の考え方を要約したもの。本文は使っていない | [change-flow](../plugins/de-stack/skills/de-mode/playbooks/change-flow.md) | プランとレビューに手をかけるほうが、作り直しより安い |
 
 ## 取り込まなかったもの
@@ -34,7 +34,7 @@
 | 設計書の下書き、未決事項の一覧 | 案件の情報を含む |
 | 設定ファイルから基盤全体を作る仕組み | 公開していないテンプレートの中身。de-stack は既存の dbt プロジェクトに足して使うもので、目的も違う |
 | 権限設計、データ分類、コスト管理などの設計書テンプレートと記入例 | 公開していないテンプレートの中身。de-stack には、抽出元の公開済みのルールだけがある |
-| 雛形の記入例と、判断の目安の数値 | どこまで公開するかが、まだ決まっていない。空の雛形だけを入れた |
+| 雛形の記入例、判断の目安の数値、倉庫で検証した基準ごとの SQL | 公開しないと決めた。ここに置くのは空の雛形だけ（抽出元で公開済みの検査と実行例は、そのまま残す）。雛形に数字が入ると、記入欄 `{{…}}` やコメントの中でも `tests/templates.test.mjs` が落ちる。言葉で書いた数（three days、三日）は見つけられないので、レビューで見る |
 | MCP サーバー、意味層の実装、評価用の質問集 | 動く見本は [ai-ready-lakehouse](https://github.com/tunotuki/ai-ready-lakehouse) にある。写すと 2 か所の保守になる |
 | オントロジー専用の基盤やグラフデータベース | 検証の結論が「今は要らない」だった |
 | 知識ベースの自動点検、ニュースや統計の蓄積 | 個人の運用で、データ基盤の仕事に要らない |
